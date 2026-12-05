@@ -30,56 +30,76 @@
       font-size: 30px;
     }
 
-    header p {
-      font-size: 17px;
-    }
-
     button {
-      padding: 10px 18px;
-      border: 0;
+      padding: 12px 20px;
+      border: none;
       border-radius: 8px;
       cursor: pointer;
       font-size: 15px;
+      background: #246b38;
+      color: white;
+      font-weight: bold;
+    }
+
+    .language-btn {
       background: white;
       color: #246b38;
-      font-weight: bold;
     }
 
     main {
       max-width: 850px;
-      margin: 35px auto;
+      margin: 30px auto;
       padding: 20px;
     }
 
-    .welcome {
+    .welcome, .feature, .help-box {
       background: white;
-      padding: 28px;
+      padding: 25px;
       border-radius: 15px;
       text-align: center;
       box-shadow: 0 3px 12px #00000012;
     }
 
-    .welcome h2 {
+    .welcome h2, .help-box h2 {
       color: #246b38;
     }
 
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 16px;
       margin-top: 25px;
     }
 
-    .feature {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 3px 12px #0000000c;
-    }
-
     .feature span {
       font-size: 35px;
+    }
+
+    .help-box {
+      margin-top: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 1px solid #b5cbb8;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      margin: 12px 0;
+      resize: vertical;
+    }
+
+    #answer {
+      display: none;
+      background: #eef7e9;
+      border-left: 5px solid #246b38;
+      padding: 15px;
+      margin-top: 18px;
+      border-radius: 8px;
+      text-align: left;
+      line-height: 1.6;
     }
 
     footer {
@@ -94,12 +114,13 @@
 
   <header>
     <h1>🌾 AgriTech Bihar</h1>
+
     <p data-en="Your Smart Farming Companion"
        data-hi="Aapka Smart Farming Sathi">
-       Your Smart Farming Companion
+      Your Smart Farming Companion
     </p>
 
-    <button onclick="changeLanguage()">
+    <button class="language-btn" onclick="changeLanguage()">
       हिंदी / English
     </button>
   </header>
@@ -116,31 +137,24 @@
          data-hi="Technology jo Bihar ke kisano ko kheti ke behtar faisle lene mein madad karti hai.">
         Technology that helps Bihar's farmers make informed farming decisions.
       </p>
-
-      <p data-en="Welcome!"
-         data-hi="Aapka swagat hai!">
-        Welcome!
-      </p>
     </section>
 
     <section class="features">
 
       <div class="feature">
         <span>🌦️</span>
-        <h3 data-en="Weather Updates"
-            data-hi="Mausam Ki Jankari">
+        <h3 data-en="Weather Updates" data-hi="Mausam Ki Jankari">
           Weather Updates
         </h3>
-        <p data-en="Farming weather information."
-           data-hi="Kheti ke liye mausam ki jankari.">
-          Farming weather information.
+        <p data-en="Explore farming weather information."
+           data-hi="Kheti ke liye mausam ki jankari payein.">
+          Explore farming weather information.
         </p>
       </div>
 
       <div class="feature">
         <span>🌱</span>
-        <h3 data-en="Crop Guidance"
-            data-hi="Fasal Ki Salah">
+        <h3 data-en="Crop Guidance" data-hi="Fasal Ki Salah">
           Crop Guidance
         </h3>
         <p data-en="Explore crop growing guidance."
@@ -151,29 +165,62 @@
 
       <div class="feature">
         <span>🪲</span>
-        <h3 data-en="Crop Health"
-            data-hi="Fasal Ki Sehat">
+        <h3 data-en="Crop Health" data-hi="Fasal Ki Sehat">
           Crop Health
         </h3>
-        <p data-en="Get help understanding crop problems."
-           data-hi="Fasal ki samasyaon ko samajhne mein madad payein.">
-          Get help understanding crop problems.
+        <p data-en="Learn about common crop problems."
+           data-hi="Fasal ki aam samasyaon ke baare mein jaanein.">
+          Learn about common crop problems.
         </p>
       </div>
 
       <div class="feature">
         <span>🎤</span>
-        <h3 data-en="Voice Assistant"
-            data-hi="Voice Sahayak">
+        <h3 data-en="Voice Assistant" data-hi="Voice Sahayak">
           Voice Assistant
         </h3>
-        <p data-en="Ask farming questions in your language."
-           data-hi="Apni bhasha mein kheti ke sawal poochhein.">
-          Ask farming questions in your language.
+        <p data-en="Voice support is coming soon."
+           data-hi="Voice suvidha jald aa rahi hai.">
+          Voice support is coming soon.
         </p>
       </div>
 
     </section>
+
+    <section class="help-box">
+
+      <h2 data-en="🌾 Farmer Help Desk"
+          data-hi="🌾 Kisan Sahayata Kendra">
+        🌾 Farmer Help Desk
+      </h2>
+
+      <p data-en="Type your farming question below:"
+         data-hi="Apna kheti se juda sawal neeche likhein:">
+        Type your farming question below:
+      </p>
+
+      <textarea id="question"
+        placeholder="Example: How can I learn about wheat farming?"
+        data-placeholder-en="Example: How can I learn about wheat farming?"
+        data-placeholder-hi="Jaise: Gehu ki kheti ke baare mein batayein">
+      </textarea>
+
+      <button onclick="askQuestion()"
+        data-en="Ask Question"
+        data-hi="Sawal Poochhein">
+        Ask Question
+      </button>
+
+      <div id="answer" aria-live="polite"></div>
+
+      <p style="font-size:12px;color:#687568;margin-top:18px;"
+         data-en="Demo feature: answers are sample information, not verified farming advice."
+         data-hi="Demo feature: jawab sirf namoone hain, pramanit kheti ki salah nahi.">
+        Demo feature: answers are sample information, not verified farming advice.
+      </p>
+
+    </section>
+
   </main>
 
   <footer data-en="Made for the farmers of Bihar ❤️"
@@ -182,9 +229,11 @@
   </footer>
 
   <script>
+
     let currentLanguage = "en";
 
     function changeLanguage() {
+
       currentLanguage =
         currentLanguage === "en" ? "hi" : "en";
 
@@ -192,7 +241,68 @@
         element.textContent =
           element.getAttribute("data-" + currentLanguage);
       });
+
+      document.querySelectorAll("[data-placeholder-en]").forEach(element => {
+        element.placeholder =
+          element.getAttribute("data-placeholder-" + currentLanguage);
+      });
+
+      document.getElementById("answer").style.display = "none";
     }
+
+    function askQuestion() {
+
+      const question = document
+        .getElementById("question")
+        .value.trim().toLowerCase();
+
+      const answerBox = document.getElementById("answer");
+
+      let answer = "";
+
+      if (question === "") {
+        answer = currentLanguage === "en"
+          ? "Please type your question first."
+          : "Kripya pehle apna sawal likhein.";
+
+      } else if (
+        question.includes("wheat") ||
+        question.includes("gehu") ||
+        question.includes("गेहूं")
+      ) {
+        answer = currentLanguage === "en"
+          ? "Wheat is an important crop. Its growing requirements depend on your location, soil and season. Contact your nearest Krishi Vigyan Kendra (KVK) for local guidance."
+          : "Gehu ek mahatvapurn fasal hai. Iski kheti ki zarooratein jagah, mitti aur mausam par nirbhar karti hain. Sahi salah ke liye najdeeki Krishi Vigyan Kendra (KVK) se sampark karein.";
+
+      } else if (
+        question.includes("pest") ||
+        question.includes("insect") ||
+        question.includes("keeda") ||
+        question.includes("कीड़ा")
+      ) {
+        answer = currentLanguage === "en"
+          ? "Crop pests can have different causes. Identify the affected crop and pest first. Contact a local agricultural expert before using any treatment."
+          : "Fasal mein keede lagne ke alag-alag karan ho sakte hain. Pehle fasal aur keede ki pehchan karein. Kisi bhi upchar se pehle krishi visheshagya se salah lein.";
+
+      } else if (
+        question.includes("soil") ||
+        question.includes("mitti") ||
+        question.includes("मिट्टी")
+      ) {
+        answer = currentLanguage === "en"
+          ? "Soil testing can help understand soil nutrients and pH. Contact your nearest soil testing laboratory for guidance."
+          : "Mitti ki jaanch se poshak tatvon aur pH ki jankari mil sakti hai. Salah ke liye najdeeki soil testing laboratory se sampark karein.";
+
+      } else {
+        answer = currentLanguage === "en"
+          ? "Thank you for your question! This demo does not know the answer yet. Please contact your nearest Krishi Vigyan Kendra for reliable farming guidance."
+          : "Aapke sawal ke liye dhanyavaad! Is demo ko abhi iska jawab nahi pata. Sahi kheti ki salah ke liye najdeeki Krishi Vigyan Kendra se sampark karein.";
+      }
+
+      answerBox.textContent = answer;
+      answerBox.style.display = "block";
+    }
+
   </script>
 
 </body>
