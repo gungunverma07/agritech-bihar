@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgriTech Bihar | Farmer Assistant</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -20,12 +21,28 @@
     header {
       background: #246b38;
       color: white;
-      padding: 22px;
+      padding: 25px 15px;
       text-align: center;
     }
 
     header h1 {
       margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      font-size: 17px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      background: white;
+      color: #246b38;
+      font-weight: bold;
     }
 
     main {
@@ -58,6 +75,7 @@
       padding: 22px;
       border-radius: 12px;
       text-align: center;
+      box-shadow: 0 3px 12px #0000000c;
     }
 
     .feature span {
@@ -73,50 +91,109 @@
 </head>
 
 <body>
+
   <header>
     <h1>🌾 AgriTech Bihar</h1>
-    <p>Your Smart Farming Companion</p>
+    <p data-en="Your Smart Farming Companion"
+       data-hi="Aapka Smart Farming Sathi">
+       Your Smart Farming Companion
+    </p>
+
+    <button onclick="changeLanguage()">
+      हिंदी / English
+    </button>
   </header>
 
   <main>
+
     <section class="welcome">
-      <h2>Welcome, Kisan! 👨‍🌾</h2>
-      <p>
-        Technology that helps Bihar's farmers
-        make informed farming decisions.
+      <h2 data-en="Welcome, Farmer! 👨‍🌾"
+          data-hi="Swagat hai, Kisan! 👨‍🌾">
+        Welcome, Farmer! 👨‍🌾
+      </h2>
+
+      <p data-en="Technology that helps Bihar's farmers make informed farming decisions."
+         data-hi="Technology jo Bihar ke kisano ko kheti ke behtar faisle lene mein madad karti hai.">
+        Technology that helps Bihar's farmers make informed farming decisions.
       </p>
-      <p>आपका स्वागत है!</p>
+
+      <p data-en="Welcome!"
+         data-hi="Aapka swagat hai!">
+        Welcome!
+      </p>
     </section>
 
     <section class="features">
+
       <div class="feature">
         <span>🌦️</span>
-        <h3>Weather Updates</h3>
-        <p>Farming weather information.</p>
+        <h3 data-en="Weather Updates"
+            data-hi="Mausam Ki Jankari">
+          Weather Updates
+        </h3>
+        <p data-en="Farming weather information."
+           data-hi="Kheti ke liye mausam ki jankari.">
+          Farming weather information.
+        </p>
       </div>
 
       <div class="feature">
         <span>🌱</span>
-        <h3>Crop Guidance</h3>
-        <p>Explore crop growing guidance.</p>
+        <h3 data-en="Crop Guidance"
+            data-hi="Fasal Ki Salah">
+          Crop Guidance
+        </h3>
+        <p data-en="Explore crop growing guidance."
+           data-hi="Fasal ugane se judi jankari payein.">
+          Explore crop growing guidance.
+        </p>
       </div>
 
       <div class="feature">
         <span>🪲</span>
-        <h3>Crop Health</h3>
-        <p>Get help understanding crop problems.</p>
+        <h3 data-en="Crop Health"
+            data-hi="Fasal Ki Sehat">
+          Crop Health
+        </h3>
+        <p data-en="Get help understanding crop problems."
+           data-hi="Fasal ki samasyaon ko samajhne mein madad payein.">
+          Get help understanding crop problems.
+        </p>
       </div>
 
       <div class="feature">
         <span>🎤</span>
-        <h3>Voice Assistant</h3>
-        <p>Ask farming questions in your language.</p>
+        <h3 data-en="Voice Assistant"
+            data-hi="Voice Sahayak">
+          Voice Assistant
+        </h3>
+        <p data-en="Ask farming questions in your language."
+           data-hi="Apni bhasha mein kheti ke sawal poochhein.">
+          Ask farming questions in your language.
+        </p>
       </div>
+
     </section>
   </main>
 
-  <footer>
+  <footer data-en="Made for the farmers of Bihar ❤️"
+          data-hi="Bihar ke kisano ke liye banaya gaya ❤️">
     Made for the farmers of Bihar ❤️
   </footer>
+
+  <script>
+    let currentLanguage = "en";
+
+    function changeLanguage() {
+      currentLanguage =
+        currentLanguage === "en" ? "hi" : "en";
+
+      document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent =
+          element.getAttribute("data-" + currentLanguage);
+      });
+    }
+  </script>
+
 </body>
 </html>
